@@ -1,6 +1,6 @@
 import { Controller, Post, Res, Body } from '@nestjs/common';
 import { UserService } from './user.service';
-import type { Response } from 'express'; 
+
 
 @Controller('auth')
 export class UserController {

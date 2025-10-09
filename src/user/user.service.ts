@@ -17,11 +17,26 @@ export class UserService {
     if (existingUser) {
       throw new UnauthorizedException('User already exists');
     }
-
+  
     const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = new this.userModel({ name, email, password: hashedPassword });
     await newUser.save();
-    return { message: 'User registered successfully' };
+  
+    
+    const { _id, name: savedName, email: savedEmail } = newUser;
+
+    const token = this.jwtService.sign({ userId: _id, email: savedEmail });
+  
+    return {
+      status: 'success',
+      message: 'User registered successfully',
+      data: {
+        user_id: _id,
+        name: savedName,
+        email: savedEmail,
+        token, // Optional
+      },
+    };
   }
 
   async login(email: string, password: string) {

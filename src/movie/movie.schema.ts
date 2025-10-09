@@ -21,59 +21,20 @@ export class Movie {
   @Prop({ required: true })
   title: string;
 
-  @Prop()
-  original_title: string;
-
-  @Prop()
-  description: string;
-
-  @Prop({ type: Date })
+  @Prop({ type: Date, required: true })
   release_date: Date;
 
-  @Prop()
+  @Prop({ required: true })
   runtime: number;
 
-  @Prop([String])
-  genres: string[];
-
-  @Prop()
+  @Prop({ required: true })
   language: string;
 
-  @Prop()
-  country: string;
-
-  @Prop()
-  director: string;
-
-  @Prop([String])
-  writers: string[];
-
-  @Prop({ type: [CastSchema] })
+  @Prop({ type: [CastSchema], required: true })
   cast: Cast[];
 
-  @Prop()
-  rating: number;
-
-  @Prop()
-  votes: number;
-
-  @Prop()
+  @Prop({ required: true })
   poster_url: string;
-
-  @Prop()
-  trailer_url: string;
-
-  @Prop([String])
-  images: string[];
-
-  @Prop({ default: false })
-  is_featured: boolean;
-
-  @Prop([String])
-  available_on: string[];
-
-  @Prop([String])
-  tags: string[];
 }
 
 export const MovieSchema = SchemaFactory.createForClass(Movie);

@@ -17,7 +17,6 @@ export class MovieService {
     }
   }
 
-  // Get all movies with pagination and optional filters
   async findAll(
     page = 1,
     limit = 10,
